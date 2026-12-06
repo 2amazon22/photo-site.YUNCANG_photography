@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>拾光摄影 SHIGUANG STUDIO | 把光留下来</title>
+<meta name="description" content="拾光摄影，一间在济南的独立摄影工作室。拍花、拍水、拍路过的人，也拍那些说不清为什么心动的瞬间。">
+<meta name="theme-color" content="#0B0C0E">
+<script>document.documentElement.className += ' js';</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="sr" href="#studio">跳到正文</a>
+
+<!-- 载入动画 -->
+<div id="loader" role="status" aria-live="polite">
+  <div class="ld">
+    <div class="ld-lamp" aria-hidden="true"></div>
+    <p>正在点亮取景框</p>
+    <div class="ld-bar"><i id="ldFill"></i></div>
+    <small>拾光摄影 · 济南</small>
+  </div>
+</div>
+
+<!-- 照片舞台：六张照片随分区缓慢切换 -->
+<div class="stage" aria-hidden="true">
+  <div class="shot" data-shot="0"><img src="images/blossom.jpg" alt=""></div>
+  <div class="shot" data-shot="1"><img src="images/riverside.jpg" alt=""></div>
+  <div class="shot" data-shot="2"><img src="images/ferris.jpg" alt=""></div>
+  <div class="shot" data-shot="3"><img src="images/flower.jpg" alt=""></div>
+  <div class="shot" data-shot="4"><img src="images/dragonfly.jpg" alt=""></div>
+  <div class="shot" data-shot="5"><img src="images/geese.jpg" alt=""></div>
+</div>
+<div class="veil" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+<div class="motes" id="motes" aria-hidden="true"></div>
+<div class="spot" id="spot" aria-hidden="true"></div>
+<div class="prog" id="prog" aria-hidden="true"></div>
+
+<!-- 顶栏 -->
+<header class="bar" id="bar">
+  <a class="brand" href="#story" aria-label="拾光摄影，回到开头">
+    <svg viewBox="0 0 32 32" aria-hidden="true">
+      <circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" stroke-width="1.2"/>
+      <circle cx="16" cy="16" r="4.4" fill="none" stroke="currentColor" stroke-width="1.2"/>
+      <path d="M16 2.2 L23 11 M29.8 16 L18.6 19 M21 28.4 L16.6 18.4 M8.6 28.6 L14.4 18.6 M2.2 15.6 L13 12.6 M9.4 4.6 L15.6 13.4" fill="none" stroke="currentColor" stroke-width="1"/>
+    </svg>
+    <div><b>拾光</b><span>Shiguang · 摄影</span></div>
+  </a>
+  <nav class="nav" id="nav" aria-label="主导航">
+    <span class="nav-glow" aria-hidden="true"></span>
+    <a href="#story" data-z="0">序</a>
+    <a href="#studio" data-z="1">工作室</a>
+    <a href="#gallery" data-z="2">作品</a>
+    <a href="#craft" data-z="3">服务</a>
+    <a href="#plans" data-z="4">套餐</a>
+    <a href="#book" data-z="5">预约</a>
+  </nav>
+  <div class="tools">
+    <button class="tool" id="fsBtn" type="button" aria-label="全屏" title="全屏">
+      <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2 6.5V2h4.5M11.5 2H16v4.5M16 11.5V16h-4.5M6.5 16H2v-4.5"/></svg>
+    </button>
+    <button class="tool burger" id="burger" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="drawer"><i></i></button>
+  </div>
+</header>
+
+<nav class="drawer" id="drawer" aria-label="移动端导航">
+  <a href="#story"><small>01</small>序曲</a>
+  <a href="#studio"><small>02</small>工作室</a>
+  <a href="#gallery"><small>03</small>作品集</a>
+  <a href="#craft"><small>04</small>拍摄服务</a>
+  <a href="#plans"><small>05</small>拍摄套餐</a>
+  <a href="#book"><small>06</small>预约档期</a>
+  <a class="btn warm" href="#book">约一次拍摄</a>
+</nav>
+
+<!-- 右侧路线 -->
+<aside class="route" id="route" aria-label="页面路线">
+  <a class="rt" href="#story" data-z="0"><span>序曲</span><i></i></a>
+  <a class="rt" href="#studio" data-z="1"><span>工作室</span><i></i></a>
+  <a class="rt" href="#gallery" data-z="2"><span>作品集</span><i></i></a>
+  <a class="rt" href="#craft" data-z="3"><span>拍摄服务</span><i></i></a>
+  <a class="rt" href="#plans" data-z="4"><span>拍摄套餐</span><i></i></a>
+  <a class="rt" href="#book" data-z="5"><span>预约档期</span><i></i></a>
+</aside>
+
+<main id="content">
+
+  <!-- 01 序 -->
+  <section class="zone hero" id="story" data-zone="0">
+    <div class="hero-copy">
+      <p class="eyebrow">拾光摄影 · 济南</p>
+      <h1>把光，<em>留下来。</em></h1>
+      <p class="lede">一支相机、一束斜阳、一次恰好的相遇。我们拍花、拍水、拍路过的人，也拍那些说不清为什么心动的瞬间。</p>
+      <div class="cta">
+        <a class="btn warm" href="#gallery">看看作品
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4"/></svg></a>
+        <a class="btn ghost" href="#book">预约一次拍摄
+          <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path d="M8 5v6M5 8h6"/></svg></a>
+      </div>
+      <p class="hero-meta">2019 — 2026 · 光影档案</p>
+    </div>
+    <div class="cue" aria-hidden="true"><i></i><span>向下滚动</span></div>
+  </section>
+
+  <!-- 02 工作室 -->
+  <section class="zone left" id="studio" data-zone="1">
+    <div class="plate reveal">
+      <p class="tag">02 · 工作室</p>
+      <h2>慢一点，<em>按快门。</em></h2>
+      <p>从 2019 年第一台二手相机开始，我们在济南的老巷、河岸和城郊的野地里拍东西。不摆太多，更喜欢等——等风把花吹歪，等一只蜻蜓停稳，等孩子在岸边回头。</p>
+      <p>现在是三个人、两台相机、一整柜底片盒。我们接人像、婚礼、产品与活动，也乐意只为一场落日出门。</p>
+      <div class="tags" aria-label="工作室数据">
+        <div class="stat"><b data-count="7">7</b><small>年按快门</small></div>
+        <div class="stat"><b data-count="126">126</b><small>组拍摄交付</small></div>
+        <div class="stat"><b data-count="3">3</b><small>个人 · 两台相机</small></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 作品集 -->
+  <section class="zone right" id="gallery" data-zone="2">
+    <div class="plate market-plate reveal">
+      <div class="mk-head">
+        <div>
+          <p class="tag">03 · 作品集</p>
+          <h2>光落下来的<em>样子。</em></h2>
+          <p>六张照片，六个下午。点开一张，读它背后的那几分钟。</p>
+        </div>
+        <div class="rail-nav">
+          <button class="arrow" id="railPrev" type="button" aria-label="上一张"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg></button>
+          <span class="count" id="railCount" aria-live="polite"><b>01</b> / 06</span>
+          <button class="arrow" id="railNext" type="button" aria-label="下一张"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></button>
+        </div>
+      </div>
+      <div class="rail" id="rail" tabindex="0" aria-label="作品列表，可用左右方向键切换">
+        <svg class="string" aria-hidden="true" preserveAspectRatio="none"><path d="M0 2 Q 50 18 100 2"/></svg>
+        <div class="scroller" id="scroller">
+          <div class="lane" id="lane">
+            <div class="card on" role="button" tabindex="0" data-title="夜樱" data-meta="花 · 微距 · 2026 春" data-src="images/blossom.jpg" data-text="四月的一个阴天，樱花开在路灯下面。没有阳光，光从地面积水反弹上来，把花瓣照得发亮。我把相机贴到最近的对焦距离，屏住呼吸。">
+              <div class="ph"><img src="images/blossom.jpg" alt="夜色中被路灯照亮的樱花" draggable="false"></div>
+              <div class="cap"><b>夜樱</b><small>花 · 微距</small></div>
+            </div>
+            <div class="card" role="button" tabindex="0" data-title="摩天轮" data-meta="城市 · 几何 · 2026 夏" data-src="images/ferris.jpg" data-text="正午的摩天轮几乎是黑白照片：纯蓝的天、白色的钢架、红色的副轮。仰角把钢架压成几根斜线，我只需要等一个舱位走到画面右上角。">
+              <div class="ph"><img src="images/ferris.jpg" alt="晴空下的摩天轮钢架" draggable="false"></div>
+              <div class="cap"><b>摩天轮</b><small>城市 · 几何</small></div>
+            </div>
+            <div class="card" role="button" tabindex="0" data-title="金鸡菊" data-meta="野花 · 微距 · 2026 夏" data-src="images/flower.jpg" data-text="城市边缘的一片野草坡上，只有这一朵开得完整。背景里全是虚掉的黄与绿，像被打翻的颜料。">
+              <div class="ph"><img src="images/flower.jpg" alt="绿丛中一朵金黄色小花" draggable="false"></div>
+              <div class="cap"><b>金鸡菊</b><small>野花 · 微距</small></div>
+            </div>
+            <div class="card" role="button" tabindex="0" data-title="晴空蜻蜓" data-meta="天空 · 瞬间 · 2026 秋" data-src="images/dragonfly.jpg" data-text="它悬在半空，翅膀几乎透明。我对着天空测光，等它停在离镜头最近的那一秒——这是唯一一张没有虚的。">
+              <div class="ph"><img src="images/dragonfly.jpg" alt="蓝色天空中悬停的蜻蜓" draggable="false"></div>
+              <div class="cap"><b>晴空蜻蜓</b><small>天空 · 瞬间</small></div>
+            </div>
+            <div class="card" role="button" tabindex="0" data-title="岸边的人" data-meta="纪实 · 人与水 · 2026 秋" data-src="images/riverside.jpg" data-text="石阶上，一位老人教孩子往水里放东西，穿红衣的年轻人低头看着。远处浮着一排木鸭舍。我等他们三个刚好连成一条斜线。">
+              <div class="ph"><img src="images/riverside.jpg" alt="水边石阶上的一家人" draggable="false"></div>
+              <div class="cap"><b>岸边的人</b><small>纪实 · 人与水</small></div>
+            </div>
+            <div class="card" role="button" tabindex="0" data-title="三只白鹅" data-meta="动物 · 逆光 · 2026 冬" data-src="images/geese.jpg" data-text="傍晚的湖面很暗，只有鹅是亮的。逆光把羽毛的边缘烧成一圈金色，水面把它们的倒影拉得很长。">
+              <div class="ph"><img src="images/geese.jpg" alt="逆光下三只白鹅与倒影" draggable="false"></div>
+              <div class="cap"><b>三只白鹅</b><small>动物 · 逆光</small></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="rail-foot">
+        <div class="lights" id="railLights" aria-label="选择一张照片"></div>
+        <p class="rail-hint">左右滑动浏览 · 点开看大图</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 服务 -->
+  <section class="zone left" id="craft" data-zone="3">
+    <div class="plate pier-plate reveal">
+      <p class="tag">04 · 拍摄服务</p>
+      <h2>一起<em>拍点什么。</em></h2>
+      <p>五种活，一支小队。点开一格看细节。</p>
+      <div class="ribs" id="ribs">
+        <div class="rib open" role="button" tabindex="0" aria-expanded="true">
+          <span class="glowline"></span><span class="num">01</span><span class="vt">人像</span>
+          <div class="body"><h3>人像写真</h3><p>在自然光里拍你，不用棚灯，也不修成另一个人。半天时间，两个地点，一组你愿意给别人看的照片。</p><div class="chips"><span>个人</span><span>情侣</span><span>毕业</span></div></div>
+        </div>
+        <div class="rib" role="button" tabindex="0" aria-expanded="false">
+          <span class="glowline"></span><span class="num">02</span><span class="vt">婚礼</span>
+          <div class="body"><h3>婚礼跟拍</h3><p>从清晨的准备到夜里的敬酒，全程不打断。纪实为主，重要时刻补一组摆拍。</p><div class="chips"><span>全天跟拍</span><span>双机位</span><span>当日预览</span></div></div>
+        </div>
+        <div class="rib" role="button" tabindex="0" aria-expanded="false">
+          <span class="glowline"></span><span class="num">03</span><span class="vt">静物</span>
+          <div class="body"><h3>产品静物</h3><p>小批量产品、手作、餐食。柔光棚与实景两套方案，出图可直接用在详情页。</p><div class="chips"><span>白底</span><span>场景图</span><span>短视频</span></div></div>
+        </div>
+        <div class="rib" role="button" tabindex="0" aria-expanded="false">
+          <span class="glowline"></span><span class="num">04</span><span class="vt">纪实</span>
+          <div class="body"><h3>活动纪实</h3><p>发布会、市集、团建、校园活动。走动抓拍，不摆布流程，当天出精选。</p><div class="chips"><span>会议</span><span>市集</span><span>校园</span></div></div>
+        </div>
+        <div class="rib" role="button" tabindex="0" aria-expanded="false">
+          <span class="glowline"></span><span class="num">05</span><span class="vt">后期</span>
+          <div class="body"><h3>胶片冲扫</h3><p>135 / 120 负片冲洗与扫描，附基础校色。也接数码片的调色与精修。</p><div class="chips"><span>冲扫</span><span>校色</span><span>精修</span></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 套餐 -->
+  <section class="zone right" id="plans" data-zone="4">
+    <div class="plate price-plate reveal">
+      <p class="tag">05 · 拍摄套餐</p>
+      <h2>挑一盏<em>你的灯。</em></h2>
+      <p>三种开始方式。点亮一盏，看看它装着什么。</p>
+      <div class="tiers" id="tiers" role="radiogroup" aria-label="拍摄套餐">
+        <div class="tier" role="radio" tabindex="0" aria-checked="false" data-i="0" data-price="699" data-weeks="1 小时" data-items="1 个拍摄地点|15 张精修|7 天交付|原片全给" data-color="#FFE082" style="--c:#FFE082">
+          <span class="cord" style="height:30px"></span><span class="lamp" style="width:78px;height:92px"><b>轻<br>旅拍</b></span><span class="tassel"></span>
+        </div>
+        <div class="tier on" role="radio" tabindex="0" aria-checked="true" data-i="1" data-price="1899" data-weeks="3 小时" data-items="2 个拍摄地点|30 张精修|服装与造型建议|14 天交付" data-color="#FFB300" style="--c:#FFB300">
+          <span class="cord" style="height:52px"></span><span class="lamp" style="width:96px;height:112px"><b>写<br>真</b></span><span class="tassel"></span>
+        </div>
+        <div class="tier" role="radio" tabindex="0" aria-checked="false" data-i="2" data-price="6800" data-weeks="全年" data-items="4 次拍摄|主题不限|100 张精修|优先档期|全年有效" data-color="#E2553F" style="--c:#E2553F">
+          <span class="cord" style="height:18px"></span><span class="lamp" style="width:86px;height:102px"><b>全<br>年</b></span><span class="tassel"></span>
+        </div>
+      </div>
+      <div class="tier-detail" id="tierDetail" aria-live="polite">
+        <span class="pr">¥<span id="tierPrice">1899</span><small>起</small></span>
+        <span class="wk" id="tierWeeks">3 小时</span>
+        <ul id="tierItems"><li>2 个拍摄地点</li><li>30 张精修</li><li>服装与造型建议</li><li>14 天交付</li></ul>
+        <a class="btn ghost" href="#book">问问这个套餐</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 预约 -->
+  <section class="zone left" id="book" data-zone="5">
+    <div class="plate wish-plate reveal">
+      <p class="tag">06 · 预约档期</p>
+      <h2>说一句<em>想拍什么。</em></h2>
+      <p>写下时间、地点和你想留住的样子。我们一般在 48 小时内回信。</p>
+      <form id="bookForm" novalidate>
+        <div class="row2">
+          <div class="field"><label for="fName">称呼</label><input id="fName" name="name" autocomplete="name" placeholder="怎么称呼你"></div>
+          <div class="field"><label for="fMail">邮箱 / 微信</label><input id="fMail" name="email" autocomplete="email" placeholder="便于回信的方式"></div>
+        </div>
+        <div class="field"><label for="fType">拍摄类型</label>
+          <select id="fType" name="type">
+            <option>人像写真</option>
+            <option>婚礼跟拍</option>
+            <option>产品静物</option>
+            <option>活动纪实</option>
+            <option>胶片冲扫</option>
+            <option selected>还没想好</option>
+          </select>
+        </div>
+        <div class="field"><label for="fMsg">想说的话</label><textarea id="fMsg" name="message" placeholder="时间、地点、想拍的画面……"></textarea></div>
+        <div class="form-foot">
+          <p class="addr"><b>济南 · 历下区 · 山大路</b><br>周三至周日 10:00 — 19:00</p>
+          <button class="btn warm" type="submit">发出预约
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13V3M4 7l4-4 4 4"/></svg></button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <span class="fb">拾光摄影</span>
+  <span>© 2026 拾光摄影 · 济南 · 版式参考 TemplateMo Lantern River</span>
+</footer>
+
+<!-- 只看照片 -->
+<button class="switch freeBtn" id="freeBtn" type="button" role="switch" aria-checked="false">
+  <span class="knob"></span><span>只看照片</span>
+</button>
+
+<!-- 大图 -->
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-labelledby="lbTitle">
+  <div class="lb-card">
+    <button class="lb-x" id="lbClose" type="button" aria-label="关闭"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 3l8 8M11 3l-8 8"/></svg></button>
+    <div class="ph"><img id="lbImg" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="" draggable="false"></div>
+    <div class="tx"><span class="meta" id="lbMeta"></span><h3 id="lbTitle"></h3><p id="lbText"></p><a class="btn ghost" href="#book" id="lbCta" style="align-self:flex-start;margin-top:8px">约一次类似的拍摄</a></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"><i></i><span id="toastText"></span></div>
+
+<script src="script.js"></script>
+</body>
+</html>
